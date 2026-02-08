@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useState, useEffect } from "react";
 import { MapContainer, TileLayer, Polygon, Tooltip, useMap } from "react-leaflet";
 import { regions, plots } from "@/data/mockData";
 import { PlotData, PlotStatus } from "@/data/types";
@@ -48,7 +48,7 @@ const RegionSelector = ({
 
 const FlyToRegion = ({ center, zoom }: { center: [number, number]; zoom: number }) => {
   const map = useMap();
-  useMemo(() => {
+  useEffect(() => {
     map.flyTo(center, zoom, { duration: 1 });
   }, [center, zoom, map]);
   return null;
