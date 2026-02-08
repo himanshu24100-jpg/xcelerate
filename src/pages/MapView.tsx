@@ -1,5 +1,5 @@
-import { useState, useEffect } from "react";
-import { MapContainer, TileLayer, Polygon, Tooltip, useMap } from "react-leaflet";
+import { useState, useEffect, useRef, useCallback } from "react";
+import L from "leaflet";
 import { regions, plots } from "@/data/mockData";
 import { PlotData, PlotStatus } from "@/data/types";
 import { PlotDetailPanel } from "@/components/PlotDetailPanel";
@@ -46,18 +46,13 @@ const RegionSelector = ({
   </div>
 );
 
-const FlyToRegion = ({ center, zoom }: { center: [number, number]; zoom: number }) => {
-  const map = useMap();
-  useEffect(() => {
-    map.flyTo(center, zoom, { duration: 1 });
-  }, [center, zoom, map]);
-  return null;
-};
-
 const MapView = () => {
   const [selectedRegion, setSelectedRegion] = useState("all");
   const [selectedPlot, setSelectedPlot] = useState<PlotData | null>(null);
   const [statusFilter, setStatusFilter] = useState<PlotStatus | "all">("all");
+  const mapRef = useRef<L.Map | null>(null);
+  const mapContainerRef = useRef<HTMLDivElement>(null);
+  const polygonsRef = useRef<L.Polygon[]>([]);
 
   const region = regions.find((r) => r.id === selectedRegion);
   const mapCenter: [number, number] = region ? region.center : [21.2514, 81.6296];
@@ -69,6 +64,75 @@ const MapView = () => {
     const statusMatch = statusFilter === "all" || p.status === statusFilter;
     return regionMatch && statusMatch;
   });
+
+  const handlePlotClick = useCallback((plot: PlotData) => {
+    setSelectedPlot(plot);
+  }, []);
+
+  // Initialize map
+  useEffect(() => {
+    if (!mapContainerRef.current || mapRef.current) return;
+
+    const map = L.map(mapContainerRef.current, {
+      center: mapCenter,
+      zoom: mapZoom,
+      scrollWheelZoom: true,
+    });
+
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a>',
+    }).addTo(map);
+
+    mapRef.current = map;
+
+    return () => {
+      map.remove();
+      mapRef.current = null;
+    };
+    // Only init once
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Fly to region when selection changes
+  useEffect(() => {
+    if (!mapRef.current) return;
+    mapRef.current.flyTo(mapCenter, mapZoom, { duration: 1 });
+  }, [mapCenter, mapZoom]);
+
+  // Update polygons when filters change
+  useEffect(() => {
+    if (!mapRef.current) return;
+
+    // Clear existing polygons
+    polygonsRef.current.forEach((p) => p.remove());
+    polygonsRef.current = [];
+
+    // Add new polygons
+    filteredPlots.forEach((plot) => {
+      const colors = statusColors[plot.status];
+      const polygon = L.polygon(plot.coordinates, {
+        color: colors.stroke,
+        fillColor: colors.fill,
+        fillOpacity: 0.5,
+        weight: 2,
+      }).addTo(mapRef.current!);
+
+      polygon.bindTooltip(
+        `<div style="font-size:12px"><strong>${plot.id}</strong> — ${plot.name}<br/>${plot.allottee}<br/>Status: ${plot.status.charAt(0).toUpperCase() + plot.status.slice(1)}</div>`,
+        { direction: "top", offset: [0, -10], sticky: true }
+      );
+
+      polygon.on("click", () => handlePlotClick(plot));
+
+      polygonsRef.current.push(polygon);
+    });
+  }, [filteredPlots, handlePlotClick]);
+
+  // Invalidate map size when panel opens/closes
+  useEffect(() => {
+    if (!mapRef.current) return;
+    setTimeout(() => mapRef.current?.invalidateSize(), 300);
+  }, [selectedPlot]);
 
   return (
     <div className="flex h-full">
@@ -97,47 +161,7 @@ const MapView = () => {
 
         {/* Map */}
         <div className="flex-1 relative">
-          <MapContainer
-            center={mapCenter}
-            zoom={mapZoom}
-            className="h-full w-full z-0"
-            scrollWheelZoom
-          >
-            <TileLayer
-              attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a>'
-              url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-            />
-            <FlyToRegion center={mapCenter} zoom={mapZoom} />
-
-            {filteredPlots.map((plot) => {
-              const colors = statusColors[plot.status];
-              return (
-                <Polygon
-                  key={plot.id}
-                  positions={plot.coordinates}
-                  pathOptions={{
-                    color: colors.stroke,
-                    fillColor: colors.fill,
-                    fillOpacity: 0.5,
-                    weight: 2,
-                  }}
-                  eventHandlers={{
-                    click: () => setSelectedPlot(plot),
-                  }}
-                >
-                  <Tooltip direction="top" offset={[0, -10]} sticky>
-                    <div className="text-xs">
-                      <strong>{plot.id}</strong> — {plot.name}
-                      <br />
-                      {plot.allottee}
-                      <br />
-                      Status: {plot.status.charAt(0).toUpperCase() + plot.status.slice(1)}
-                    </div>
-                  </Tooltip>
-                </Polygon>
-              );
-            })}
-          </MapContainer>
+          <div ref={mapContainerRef} className="h-full w-full z-0" />
 
           {/* Legend */}
           <div className="absolute bottom-4 left-4 z-[1000] rounded-lg border bg-card/95 backdrop-blur-sm px-4 py-3 shadow-md">
