@@ -1,6 +1,6 @@
 import { PlotData } from "@/data/types";
 import { StatusBadge } from "./StatusBadge";
-import { X, MapPin, Calendar, Building2, Ruler, TrendingDown, TrendingUp, FileText, AlertCircle } from "lucide-react";
+import { X, MapPin, Calendar, Building2, TrendingDown, TrendingUp, FileText, AlertCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface PlotDetailPanelProps {
@@ -14,35 +14,37 @@ export const PlotDetailPanel = ({ plot, onClose }: PlotDetailPanelProps) => {
   const usagePercent = Math.round((plot.detectedArea / plot.allottedArea) * 100);
 
   return (
-    <div className="flex h-full flex-col border-l bg-card animate-slide-in-right">
+    <div className="flex h-full flex-col border-l bg-card animate-panel-slide">
       {/* Header */}
-      <div className="flex items-start justify-between border-b px-5 py-4 bg-secondary/30">
-        <div className="space-y-1.5">
-          <div className="flex items-center gap-2">
-            <h2 className="text-base font-bold text-card-foreground tracking-tight">{plot.id}</h2>
+      <div className="flex items-start justify-between border-b px-5 py-4 bg-secondary/20">
+        <div className="space-y-2">
+          <div className="flex items-center gap-2.5">
+            <h2 className="text-base font-bold text-card-foreground tracking-tight font-mono">{plot.id}</h2>
             <StatusBadge status={plot.status} />
           </div>
-          <p className="text-xs text-muted-foreground">{plot.name} — {plot.region}</p>
+          <p className="text-xs text-muted-foreground leading-snug">
+            {plot.name} · {plot.region}
+          </p>
         </div>
         <button
           onClick={onClose}
-          className="rounded-md p-1.5 hover:bg-secondary text-muted-foreground transition-colors"
+          className="rounded-lg p-1.5 hover:bg-secondary text-muted-foreground transition-colors"
+          aria-label="Close panel"
         >
           <X className="h-4 w-4" />
         </button>
       </div>
 
-      {/* Content */}
+      {/* Scrollable content */}
       <div className="flex-1 overflow-auto px-5 py-5 space-y-6 custom-scrollbar">
-        {/* Basic Info Grid */}
-        <section className="space-y-3">
-          <SectionLabel>Plot Information</SectionLabel>
+        {/* Plot Information */}
+        <Section label="Plot Information">
           <div className="grid grid-cols-2 gap-3">
             <InfoItem icon={Building2} label="Allottee" value={plot.allottee} />
             <InfoItem icon={MapPin} label="Industry" value={plot.industryType} />
             <InfoItem
               icon={Calendar}
-              label="Allotment Date"
+              label="Allotment"
               value={new Date(plot.allotmentDate).toLocaleDateString("en-IN", {
                 day: "2-digit", month: "short", year: "numeric"
               })}
@@ -55,27 +57,19 @@ export const PlotDetailPanel = ({ plot, onClose }: PlotDetailPanelProps) => {
               })}
             />
           </div>
-        </section>
+        </Section>
 
         {/* Area Analysis */}
-        <section className="space-y-3">
-          <SectionLabel>Area Analysis</SectionLabel>
-          <div className="rounded-lg border bg-secondary/20 divide-y">
-            <div className="flex items-center justify-between px-4 py-3">
-              <span className="text-xs text-muted-foreground font-medium">Approved Area</span>
-              <span className="text-sm font-bold font-mono tabular-nums text-card-foreground">
-                {plot.allottedArea.toLocaleString()} m²
-              </span>
-            </div>
-            <div className="flex items-center justify-between px-4 py-3">
-              <span className="text-xs text-muted-foreground font-medium">Detected Area</span>
-              <span className="text-sm font-bold font-mono tabular-nums text-card-foreground">
-                {plot.detectedArea.toLocaleString()} m²
-              </span>
-            </div>
-            <div className="px-4 py-3 space-y-2">
+        <Section label="Area Analysis">
+          <div className="rounded-lg border bg-secondary/15 divide-y overflow-hidden">
+            <AreaRow label="Approved Area" value={`${plot.allottedArea.toLocaleString()} m²`} />
+            <AreaRow label="Detected Area" value={`${plot.detectedArea.toLocaleString()} m²`} />
+
+            <div className="px-4 py-3.5 space-y-2.5">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold text-muted-foreground">Deviation</span>
+                <span className="text-2xs font-semibold uppercase tracking-[0.1em] text-muted-foreground">
+                  Deviation
+                </span>
                 <div className="flex items-center gap-1.5">
                   {isOveruse ? (
                     <TrendingUp className="h-3.5 w-3.5 text-status-violation" />
@@ -91,78 +85,96 @@ export const PlotDetailPanel = ({ plot, onClose }: PlotDetailPanelProps) => {
                   </span>
                 </div>
               </div>
+
               {/* Usage bar */}
-              <div className="relative h-2 rounded-full bg-secondary overflow-hidden">
-                <div
-                  className={cn(
-                    "h-full rounded-full transition-all duration-500",
-                    plot.status === "compliant" ? "bg-status-compliant" :
-                    plot.status === "warning" ? "bg-status-warning" : "bg-status-violation"
-                  )}
-                  style={{ width: `${Math.min(100, usagePercent)}%` }}
-                />
-                {/* 100% marker */}
-                <div className="absolute top-0 bottom-0 border-r-2 border-foreground/20" style={{ left: "100%" }} />
-              </div>
-              <div className="flex justify-between text-[10px] text-muted-foreground font-mono">
-                <span>0%</span>
-                <span>{usagePercent}% used</span>
+              <div className="space-y-1.5">
+                <div className="relative h-2 rounded-full bg-secondary overflow-hidden">
+                  <div
+                    className={cn(
+                      "h-full rounded-full transition-all duration-500",
+                      plot.status === "compliant" ? "bg-status-compliant" :
+                      plot.status === "warning" ? "bg-status-warning" : "bg-status-violation"
+                    )}
+                    style={{ width: `${Math.min(100, usagePercent)}%` }}
+                  />
+                </div>
+                <div className="flex justify-between text-2xs text-muted-foreground font-mono">
+                  <span>0%</span>
+                  <span className="font-semibold">{usagePercent}% utilized</span>
+                </div>
               </div>
             </div>
           </div>
-        </section>
+        </Section>
 
         {/* Violation Detail */}
         {plot.violationType && (
-          <section className="space-y-3">
-            <SectionLabel>Violation Detail</SectionLabel>
-            <div className="rounded-lg border border-status-violation/15 bg-status-violation-bg px-4 py-3 space-y-1.5">
+          <Section label="Violation Detail">
+            <div className="rounded-lg border border-status-violation/12 bg-status-violation-bg px-4 py-3.5 space-y-2">
               <div className="flex items-center gap-2">
                 <AlertCircle className="h-3.5 w-3.5 text-status-violation flex-shrink-0" />
-                <p className="text-xs font-bold text-status-violation uppercase tracking-wide">
+                <p className="text-xs font-bold text-status-violation uppercase tracking-[0.06em]">
                   {plot.violationType}
                 </p>
               </div>
-              <p className="text-xs text-muted-foreground leading-relaxed pl-5">
+              <p className="text-xs text-muted-foreground leading-relaxed pl-[22px]">
                 {Math.abs(areaChange).toLocaleString()} m² {isOveruse ? "excess usage" : "deficit"} detected
               </p>
             </div>
-          </section>
+          </Section>
         )}
 
         {/* Explainability Report */}
-        <section className="space-y-3">
-          <SectionLabel icon={FileText}>Explainability Report</SectionLabel>
-          <div className="rounded-lg border bg-secondary/20 px-4 py-3">
-            <p className="text-sm leading-relaxed text-card-foreground">
+        <Section label="Explainability Report" icon={FileText}>
+          <div className="rounded-lg border bg-secondary/15 px-4 py-3.5">
+            <p className="text-[13px] leading-relaxed text-card-foreground">
               {plot.explanation}
             </p>
           </div>
-        </section>
+          <p className="text-2xs text-muted-foreground/50 mt-2 italic">
+            This assessment is auto-generated from satellite imagery analysis.
+          </p>
+        </Section>
       </div>
     </div>
   );
 };
 
-const SectionLabel = ({
-  children,
+/* --- Sub-components --- */
+
+const Section = ({
+  label,
   icon: Icon,
+  children,
 }: {
-  children: React.ReactNode;
+  label: string;
   icon?: typeof FileText;
+  children: React.ReactNode;
 }) => (
-  <h3 className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.15em] text-muted-foreground">
-    {Icon && <Icon className="h-3 w-3" />}
+  <section className="space-y-3">
+    <h3 className="flex items-center gap-1.5 text-2xs font-bold uppercase tracking-[0.14em] text-muted-foreground">
+      {Icon && <Icon className="h-3 w-3" />}
+      {label}
+    </h3>
     {children}
-  </h3>
+  </section>
 );
 
 const InfoItem = ({ icon: Icon, label, value }: { icon: typeof Building2; label: string; value: string }) => (
   <div className="flex items-start gap-2">
-    <Icon className="mt-0.5 h-3.5 w-3.5 text-muted-foreground flex-shrink-0" />
+    <Icon className="mt-0.5 h-3.5 w-3.5 text-muted-foreground/60 flex-shrink-0" />
     <div className="min-w-0">
-      <p className="text-[10px] uppercase tracking-[0.1em] text-muted-foreground font-medium">{label}</p>
-      <p className="text-xs font-medium text-card-foreground truncate">{value}</p>
+      <p className="text-2xs uppercase tracking-[0.1em] text-muted-foreground/70 font-medium">{label}</p>
+      <p className="text-xs font-medium text-card-foreground truncate mt-0.5">{value}</p>
     </div>
+  </div>
+);
+
+const AreaRow = ({ label, value }: { label: string; value: string }) => (
+  <div className="flex items-center justify-between px-4 py-3">
+    <span className="text-xs text-muted-foreground font-medium">{label}</span>
+    <span className="text-sm font-bold font-mono tabular-nums text-card-foreground">
+      {value}
+    </span>
   </div>
 );

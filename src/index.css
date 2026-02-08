@@ -2,70 +2,72 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
 @layer base {
   :root {
-    --background: 220 14% 96%;
-    --foreground: 220 26% 14%;
+    --background: 220 15% 96%;
+    --foreground: 222 30% 12%;
 
     --card: 0 0% 100%;
-    --card-foreground: 220 26% 14%;
+    --card-foreground: 222 30% 12%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 220 26% 14%;
+    --popover-foreground: 222 30% 12%;
 
-    --primary: 220 26% 14%;
+    --primary: 222 30% 16%;
     --primary-foreground: 0 0% 100%;
 
     --secondary: 220 14% 92%;
-    --secondary-foreground: 220 26% 14%;
+    --secondary-foreground: 222 30% 12%;
 
-    --muted: 220 14% 92%;
-    --muted-foreground: 220 9% 46%;
+    --muted: 220 14% 93%;
+    --muted-foreground: 220 10% 46%;
 
-    --accent: 220 14% 92%;
-    --accent-foreground: 220 26% 14%;
+    --accent: 220 14% 93%;
+    --accent-foreground: 222 30% 12%;
 
     --destructive: 0 65% 47%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 220 13% 89%;
-    --input: 220 13% 89%;
-    --ring: 220 26% 14%;
+    --border: 220 14% 88%;
+    --input: 220 14% 88%;
+    --ring: 222 30% 16%;
 
-    --radius: 0.375rem;
+    --radius: 0.5rem;
 
-    /* Status colors — government spec */
+    /* Status colors — government spec (HSL) */
     --status-compliant: 122 46% 33%;
-    --status-compliant-bg: 122 40% 95%;
-    --status-compliant-subtle: 122 30% 90%;
+    --status-compliant-bg: 122 38% 95%;
+    --status-compliant-subtle: 122 28% 90%;
     --status-warning: 43 95% 56%;
-    --status-warning-bg: 43 85% 95%;
-    --status-warning-subtle: 43 60% 90%;
-    --status-violation: 0 65% 47%;
-    --status-violation-bg: 0 60% 96%;
-    --status-violation-subtle: 0 40% 90%;
+    --status-warning-bg: 43 80% 95%;
+    --status-warning-subtle: 43 55% 90%;
+    --status-violation: 0 68% 47%;
+    --status-violation-bg: 0 55% 96%;
+    --status-violation-subtle: 0 38% 90%;
 
     /* Authority tones */
-    --navy: 220 26% 14%;
-    --navy-light: 220 22% 22%;
-    --navy-muted: 220 16% 32%;
+    --navy: 222 30% 16%;
+    --navy-light: 222 26% 24%;
+    --navy-muted: 222 18% 36%;
     --slate-accent: 220 12% 50%;
 
     /* Sidebar — deep navy */
-    --sidebar-background: 222 28% 12%;
-    --sidebar-foreground: 220 14% 78%;
-    --sidebar-primary: 0 0% 100%;
-    --sidebar-primary-foreground: 222 28% 12%;
-    --sidebar-accent: 222 24% 18%;
+    --sidebar-background: 222 32% 11%;
+    --sidebar-foreground: 220 14% 75%;
+    --sidebar-primary: 0 0% 98%;
+    --sidebar-primary-foreground: 222 32% 11%;
+    --sidebar-accent: 222 28% 17%;
     --sidebar-accent-foreground: 220 14% 92%;
-    --sidebar-border: 222 20% 20%;
+    --sidebar-border: 222 22% 18%;
     --sidebar-ring: 0 0% 100%;
 
-    /* Surfaces */
-    --surface-raised: 0 0% 100%;
-    --surface-sunken: 220 14% 94%;
+    /* Chart palette */
+    --chart-compliant: 122 46% 33%;
+    --chart-warning: 43 95% 56%;
+    --chart-violation: 0 68% 47%;
+    --chart-neutral: 220 14% 80%;
   }
 }
 
@@ -75,41 +77,53 @@
   }
 
   body {
-    @apply bg-background text-foreground font-sans antialiased;
-    font-family: 'Inter', system-ui, sans-serif;
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   code, .font-mono {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
   }
 
-  /* Strong headings */
-  h1, h2, h3 {
-    letter-spacing: -0.01em;
+  h1, h2, h3, h4 {
+    letter-spacing: -0.015em;
+    font-weight: 700;
+  }
+
+  /* Tabular numbers for data */
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
   }
 }
 
 /* Leaflet overrides */
 .leaflet-container {
   font-family: 'Inter', system-ui, sans-serif !important;
-  background: hsl(220 14% 96%) !important;
+  background: hsl(220 15% 96%) !important;
 }
 
 .leaflet-popup-content-wrapper {
-  border-radius: 0.375rem !important;
-  box-shadow: 0 4px 16px -4px rgba(0,0,0,0.08), 0 2px 4px -2px rgba(0,0,0,0.04) !important;
-  border: 1px solid hsl(220 13% 89%) !important;
+  border-radius: 0.5rem !important;
+  box-shadow: 0 4px 20px -4px rgba(0,0,0,0.10), 0 2px 6px -2px rgba(0,0,0,0.05) !important;
+  border: 1px solid hsl(220 14% 88%) !important;
+  font-family: 'Inter', system-ui, sans-serif !important;
 }
 
 .leaflet-popup-tip {
   box-shadow: none !important;
 }
 
-/* Custom scrollbar */
+.leaflet-control-zoom a {
+  font-family: 'Inter', system-ui, sans-serif !important;
+  font-weight: 600 !important;
+}
+
+/* Custom scrollbar — thin & subtle */
 .custom-scrollbar::-webkit-scrollbar {
-  width: 4px;
+  width: 5px;
 }
 
 .custom-scrollbar::-webkit-scrollbar-track {
@@ -117,15 +131,51 @@
 }
 
 .custom-scrollbar::-webkit-scrollbar-thumb {
-  background: hsl(220 13% 82%);
-  border-radius: 2px;
+  background: hsl(220 14% 82%);
+  border-radius: 3px;
 }
 
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: hsl(220 13% 70%);
+  background: hsl(220 14% 68%);
 }
 
-/* Subtle table row hover */
+/* Table row hover — subtle warm gray */
 .table-row-hover:hover {
-  background: hsl(220 14% 97%);
+  background: hsl(220 14% 97.5%);
+}
+
+/* Severity left-border indicators for table rows */
+.severity-border-violation {
+  border-left: 3px solid hsl(0 68% 47%);
+}
+
+.severity-border-warning {
+  border-left: 3px solid hsl(43 95% 56%);
+}
+
+.severity-border-compliant {
+  border-left: 3px solid hsl(122 46% 33%);
+}
+
+/* Smooth panel transitions */
+@keyframes panel-slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-panel-slide {
+  animation: panel-slide-in 0.2s ease-out forwards;
+}
+
+/* Focus ring for accessibility */
+*:focus-visible {
+  outline: 2px solid hsl(222 30% 16%);
+  outline-offset: 2px;
+  border-radius: 2px;
 }
