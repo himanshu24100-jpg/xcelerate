@@ -9,33 +9,57 @@ interface StatsCardProps {
   variant?: "default" | "compliant" | "warning" | "violation";
 }
 
-const variantStyles = {
-  default: "border-border",
-  compliant: "border-l-4 border-l-status-compliant border-t-border border-r-border border-b-border",
-  warning: "border-l-4 border-l-status-warning border-t-border border-r-border border-b-border",
-  violation: "border-l-4 border-l-status-violation border-t-border border-r-border border-b-border",
-};
-
-const iconVariant = {
-  default: "text-muted-foreground",
-  compliant: "text-status-compliant",
-  warning: "text-status-warning",
-  violation: "text-status-violation",
+const variantConfig = {
+  default: {
+    border: "border-border",
+    iconBg: "bg-secondary",
+    iconColor: "text-muted-foreground",
+    valueSuffix: "",
+  },
+  compliant: {
+    border: "border-l-[3px] border-l-status-compliant border-t-border border-r-border border-b-border",
+    iconBg: "bg-status-compliant-bg",
+    iconColor: "text-status-compliant",
+    valueSuffix: "",
+  },
+  warning: {
+    border: "border-l-[3px] border-l-status-warning border-t-border border-r-border border-b-border",
+    iconBg: "bg-status-warning-bg",
+    iconColor: "text-status-warning",
+    valueSuffix: "",
+  },
+  violation: {
+    border: "border-l-[3px] border-l-status-violation border-t-border border-r-border border-b-border",
+    iconBg: "bg-status-violation-bg",
+    iconColor: "text-status-violation",
+    valueSuffix: "",
+  },
 };
 
 export const StatsCard = ({ title, value, subtitle, icon: Icon, variant = "default" }: StatsCardProps) => {
+  const config = variantConfig[variant];
+
   return (
     <div className={cn(
-      "rounded-lg border bg-card p-5 animate-fade-in",
-      variantStyles[variant]
+      "group rounded-lg border bg-card p-5 shadow-card transition-shadow hover:shadow-card-hover animate-fade-in",
+      config.border
     )}>
-      <div className="flex items-start justify-between">
-        <div>
-          <p className="text-sm font-medium text-muted-foreground">{title}</p>
-          <p className="mt-1 text-2xl font-bold tracking-tight text-card-foreground">{value}</p>
-          {subtitle && <p className="mt-0.5 text-xs text-muted-foreground">{subtitle}</p>}
+      <div className="flex items-start justify-between gap-4">
+        <div className="min-w-0 flex-1">
+          <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground leading-tight">
+            {title}
+          </p>
+          <p className="mt-2 text-3xl font-bold tracking-tight text-card-foreground tabular-nums">
+            {value}
+          </p>
+          {subtitle && (
+            <p className="mt-1 text-[11px] text-muted-foreground leading-snug">{subtitle}</p>
+          )}
         </div>
-        <div className={cn("rounded-md bg-secondary p-2", iconVariant[variant])}>
+        <div className={cn(
+          "flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg transition-colors",
+          config.iconBg, config.iconColor
+        )}>
           <Icon className="h-5 w-5" />
         </div>
       </div>
