@@ -2,7 +2,7 @@ import { useState, useMemo } from "react";
 import { plots } from "@/data/mockData";
 import { PlotData, PlotStatus } from "@/data/types";
 import { StatusBadge } from "@/components/StatusBadge";
-import { MapPin, ArrowUpDown, ChevronDown, Search, Eye } from "lucide-react";
+import { MapPin, ArrowUpDown, Search, Eye } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Link } from "react-router-dom";
 
@@ -76,7 +76,7 @@ const ViolationsTable = () => {
   }), []);
 
   return (
-    <div className="p-6 lg:p-8 space-y-6 max-w-[1400px] mx-auto">
+    <div className="p-6 lg:p-8 space-y-6 max-w-[1440px] mx-auto">
       {/* Header */}
       <div className="space-y-1">
         <h1 className="text-xl font-bold tracking-tight text-foreground">
@@ -87,23 +87,23 @@ const ViolationsTable = () => {
         </p>
       </div>
 
-      {/* Filters row */}
+      {/* Filters */}
       <div className="flex flex-wrap items-center gap-3">
         {/* Status tabs */}
-        <div className="flex gap-1 rounded-lg border bg-secondary/40 p-0.5">
+        <div className="flex gap-0.5 rounded-lg border bg-secondary/30 p-0.5">
           {(["all", "violation", "warning", "compliant"] as const).map(key => (
             <button
               key={key}
               onClick={() => setStatusFilter(key)}
               className={cn(
-                "rounded-md px-3 py-1.5 text-[11px] font-semibold transition-colors",
+                "rounded-md px-3 py-1.5 text-2xs font-semibold transition-all duration-150",
                 statusFilter === key
                   ? "bg-card text-card-foreground shadow-sm"
                   : "text-muted-foreground hover:text-secondary-foreground"
               )}
             >
               {key === "all" ? "All" : key.charAt(0).toUpperCase() + key.slice(1)}
-              <span className="ml-1.5 text-[10px] font-mono text-muted-foreground">
+              <span className="ml-1.5 font-mono text-muted-foreground/60">
                 {statusCounts[key]}
               </span>
             </button>
@@ -120,7 +120,7 @@ const ViolationsTable = () => {
             placeholder="Search plots…"
             value={search}
             onChange={e => setSearch(e.target.value)}
-            className="h-8 w-60 rounded-md border bg-card pl-8 pr-3 text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-ring"
+            className="h-8 w-56 rounded-lg border bg-card pl-8 pr-3 text-xs text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:ring-2 focus:ring-ring/30 transition-shadow"
           />
         </div>
       </div>
@@ -130,34 +130,41 @@ const ViolationsTable = () => {
         <div className="overflow-x-auto">
           <table className="w-full">
             <thead>
-              <tr className="border-b bg-secondary/40">
+              <tr className="border-b bg-secondary/25">
                 <SortableHeader label="Plot ID" sortKey="id" currentKey={sortKey} dir={sortDir} onSort={handleSort} />
                 <SortableHeader label="Allottee" sortKey="allottee" currentKey={sortKey} dir={sortDir} onSort={handleSort} />
                 <SortableHeader label="Region" sortKey="region" currentKey={sortKey} dir={sortDir} onSort={handleSort} />
                 <SortableHeader label="Status" sortKey="status" currentKey={sortKey} dir={sortDir} onSort={handleSort} />
                 <SortableHeader label="Deviation" sortKey="deviationPercent" currentKey={sortKey} dir={sortDir} onSort={handleSort} align="right" />
-                <th className="px-6 py-3 text-left text-[10px] font-semibold uppercase tracking-[0.1em] text-muted-foreground">
+                <th className="px-6 py-3 text-left text-2xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
                   Violation Type
                 </th>
-                <th className="px-6 py-3 text-left text-[10px] font-semibold uppercase tracking-[0.1em] text-muted-foreground">
+                <th className="px-6 py-3 text-left text-2xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
                   Industry
                 </th>
-                <th className="px-6 py-3 text-right text-[10px] font-semibold uppercase tracking-[0.1em] text-muted-foreground">
+                <th className="px-6 py-3 text-right text-2xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
                   Area (m²)
                 </th>
               </tr>
             </thead>
             <tbody className="divide-y">
               {filtered.map(plot => (
-                <tr key={plot.id} className="table-row-hover transition-colors">
+                <tr
+                  key={plot.id}
+                  className={cn(
+                    "table-row-hover transition-colors",
+                    plot.status === "violation" ? "severity-border-violation" :
+                    plot.status === "warning" ? "severity-border-warning" : "severity-border-compliant"
+                  )}
+                >
                   <td className="px-6 py-3 text-sm font-mono font-semibold text-card-foreground">
                     {plot.id}
                   </td>
-                  <td className="px-6 py-3 text-sm text-card-foreground">{plot.allottee}</td>
+                  <td className="px-6 py-3 text-sm text-card-foreground font-medium">{plot.allottee}</td>
                   <td className="px-6 py-3">
                     <span className="inline-flex items-center gap-1 text-sm text-muted-foreground">
                       <MapPin className="h-3 w-3 flex-shrink-0" />
-                      <span className="truncate max-w-[180px]">{plot.region}</span>
+                      <span className="truncate max-w-[160px]">{plot.region.replace(" Industrial Area", "")}</span>
                     </span>
                   </td>
                   <td className="px-6 py-3">
@@ -175,19 +182,19 @@ const ViolationsTable = () => {
                   <td className="px-6 py-3 text-sm text-muted-foreground">
                     {plot.violationType || "—"}
                   </td>
-                  <td className="px-6 py-3 text-sm text-muted-foreground truncate max-w-[160px]">
+                  <td className="px-6 py-3 text-sm text-muted-foreground truncate max-w-[140px]">
                     {plot.industryType}
                   </td>
                   <td className="px-6 py-3 text-right">
-                    <div className="text-xs font-mono tabular-nums text-card-foreground">
+                    <div className="text-xs font-mono tabular-nums text-card-foreground font-semibold">
                       {plot.allottedArea.toLocaleString()}
                     </div>
                     <div className={cn(
-                      "text-[10px] font-mono tabular-nums",
+                      "text-2xs font-mono tabular-nums mt-0.5",
                       plot.detectedArea > plot.allottedArea ? "text-status-violation" :
                       plot.detectedArea < plot.allottedArea * 0.8 ? "text-status-warning" : "text-muted-foreground"
                     )}>
-                      Detected: {plot.detectedArea.toLocaleString()}
+                      Det: {plot.detectedArea.toLocaleString()}
                     </div>
                   </td>
                 </tr>
@@ -198,20 +205,21 @@ const ViolationsTable = () => {
 
         {filtered.length === 0 && (
           <div className="flex flex-col items-center justify-center py-16 text-center">
-            <Search className="h-8 w-8 text-muted-foreground/40 mb-3" />
-            <p className="text-sm font-medium text-muted-foreground">No plots match your criteria</p>
-            <p className="text-xs text-muted-foreground/70 mt-0.5">Adjust filters or search term</p>
+            <Search className="h-8 w-8 text-muted-foreground/30 mb-3" />
+            <p className="text-sm font-semibold text-muted-foreground">No plots match your criteria</p>
+            <p className="text-xs text-muted-foreground/60 mt-1">Adjust filters or search term</p>
           </div>
         )}
 
         {/* Footer */}
-        <div className="flex items-center justify-between border-t bg-secondary/20 px-6 py-3">
-          <span className="text-[11px] text-muted-foreground">
-            Showing {filtered.length} of {plots.length} plots
+        <div className="flex items-center justify-between border-t bg-secondary/15 px-6 py-3">
+          <span className="text-2xs text-muted-foreground font-medium">
+            Showing <span className="font-mono font-semibold">{filtered.length}</span> of{" "}
+            <span className="font-mono font-semibold">{plots.length}</span> plots
           </span>
           <Link
             to="/map"
-            className="inline-flex items-center gap-1.5 text-[11px] font-medium text-primary hover:underline"
+            className="inline-flex items-center gap-1.5 text-2xs font-semibold text-primary hover:underline transition-colors"
           >
             <Eye className="h-3 w-3" />
             View on Map
@@ -241,7 +249,7 @@ const SortableHeader = ({
   return (
     <th
       className={cn(
-        "px-6 py-3 text-[10px] font-semibold uppercase tracking-[0.1em] cursor-pointer select-none transition-colors hover:text-foreground",
+        "px-6 py-3 text-2xs font-semibold uppercase tracking-[0.12em] cursor-pointer select-none transition-colors hover:text-foreground",
         active ? "text-foreground" : "text-muted-foreground",
         align === "right" ? "text-right" : "text-left"
       )}
@@ -251,7 +259,7 @@ const SortableHeader = ({
         {label}
         <ArrowUpDown className={cn(
           "h-3 w-3 transition-opacity",
-          active ? "opacity-100" : "opacity-30"
+          active ? "opacity-100" : "opacity-25"
         )} />
       </span>
     </th>

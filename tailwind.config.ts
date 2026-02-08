@@ -14,8 +14,11 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ["Inter", "system-ui", "sans-serif"],
-        mono: ["JetBrains Mono", "monospace"],
+        sans: ["Inter", "system-ui", "-apple-system", "sans-serif"],
+        mono: ["JetBrains Mono", "ui-monospace", "monospace"],
+      },
+      fontSize: {
+        "2xs": ["0.625rem", { lineHeight: "0.875rem" }],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -77,6 +80,12 @@ export default {
           light: "hsl(var(--navy-light))",
           muted: "hsl(var(--navy-muted))",
         },
+        chart: {
+          compliant: "hsl(var(--chart-compliant))",
+          warning: "hsl(var(--chart-warning))",
+          violation: "hsl(var(--chart-violation))",
+          neutral: "hsl(var(--chart-neutral))",
+        },
       },
       borderRadius: {
         lg: "var(--radius)",
@@ -84,9 +93,10 @@ export default {
         sm: "calc(var(--radius) - 4px)",
       },
       boxShadow: {
-        "card": "0 1px 3px 0 rgba(0, 0, 0, 0.04), 0 1px 2px -1px rgba(0, 0, 0, 0.04)",
-        "card-hover": "0 4px 12px -2px rgba(0, 0, 0, 0.06), 0 2px 4px -2px rgba(0, 0, 0, 0.04)",
-        "panel": "0 8px 24px -8px rgba(0, 0, 0, 0.08)",
+        "card": "0 1px 3px 0 rgba(0, 0, 0, 0.03), 0 1px 2px -1px rgba(0, 0, 0, 0.03)",
+        "card-hover": "0 4px 12px -2px rgba(0, 0, 0, 0.06), 0 2px 4px -2px rgba(0, 0, 0, 0.03)",
+        "panel": "0 8px 30px -10px rgba(0, 0, 0, 0.10)",
+        "elevated": "0 12px 40px -12px rgba(0, 0, 0, 0.12)",
       },
       keyframes: {
         "accordion-down": {
@@ -98,7 +108,7 @@ export default {
           to: { height: "0" },
         },
         "fade-in": {
-          from: { opacity: "0", transform: "translateY(4px)" },
+          from: { opacity: "0", transform: "translateY(6px)" },
           to: { opacity: "1", transform: "translateY(0)" },
         },
         "slide-in-right": {
