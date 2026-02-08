@@ -6,6 +6,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { AppLayout } from "./components/AppLayout";
 import Dashboard from "./pages/Dashboard";
 import MapView from "./pages/MapView";
+import ViolationsTable from "./pages/ViolationsTable";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -20,6 +21,7 @@ const App = () => (
           <Routes>
             <Route path="/" element={<Dashboard />} />
             <Route path="/map" element={<MapView />} />
+            <Route path="/violations" element={<ViolationsTable />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </AppLayout>

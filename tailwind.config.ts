@@ -64,20 +64,29 @@ export default {
         status: {
           compliant: "hsl(var(--status-compliant))",
           "compliant-bg": "hsl(var(--status-compliant-bg))",
+          "compliant-subtle": "hsl(var(--status-compliant-subtle))",
           warning: "hsl(var(--status-warning))",
           "warning-bg": "hsl(var(--status-warning-bg))",
+          "warning-subtle": "hsl(var(--status-warning-subtle))",
           violation: "hsl(var(--status-violation))",
           "violation-bg": "hsl(var(--status-violation-bg))",
+          "violation-subtle": "hsl(var(--status-violation-subtle))",
         },
         navy: {
           DEFAULT: "hsl(var(--navy))",
           light: "hsl(var(--navy-light))",
+          muted: "hsl(var(--navy-muted))",
         },
       },
       borderRadius: {
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
+      },
+      boxShadow: {
+        "card": "0 1px 3px 0 rgba(0, 0, 0, 0.04), 0 1px 2px -1px rgba(0, 0, 0, 0.04)",
+        "card-hover": "0 4px 12px -2px rgba(0, 0, 0, 0.06), 0 2px 4px -2px rgba(0, 0, 0, 0.04)",
+        "panel": "0 8px 24px -8px rgba(0, 0, 0, 0.08)",
       },
       keyframes: {
         "accordion-down": {
@@ -89,19 +98,19 @@ export default {
           to: { height: "0" },
         },
         "fade-in": {
-          from: { opacity: "0", transform: "translateY(8px)" },
+          from: { opacity: "0", transform: "translateY(4px)" },
           to: { opacity: "1", transform: "translateY(0)" },
         },
-        "count-up": {
-          from: { opacity: "0" },
-          to: { opacity: "1" },
+        "slide-in-right": {
+          from: { opacity: "0", transform: "translateX(16px)" },
+          to: { opacity: "1", transform: "translateX(0)" },
         },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
-        "fade-in": "fade-in 0.4s ease-out forwards",
-        "count-up": "count-up 0.6s ease-out forwards",
+        "fade-in": "fade-in 0.3s ease-out forwards",
+        "slide-in-right": "slide-in-right 0.25s ease-out forwards",
       },
     },
   },
