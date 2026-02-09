@@ -1,6 +1,7 @@
-import { PlotStatus } from "@/data/types";
 import { cn } from "@/lib/utils";
 import { ShieldCheck, AlertTriangle, ShieldAlert } from "lucide-react";
+
+type PlotStatus = "compliant" | "warning" | "violation";
 
 const config: Record<PlotStatus, { label: string; icon: typeof ShieldCheck; className: string }> = {
   compliant: {

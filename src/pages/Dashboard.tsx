@@ -1,37 +1,68 @@
-import { plots, dashboardMetrics } from "@/data/mockData";
+import { usePlots } from "@/hooks/usePlots";
+import { useDashboardMetrics } from "@/hooks/useDashboardMetrics";
 import { StatsCard } from "@/components/StatsCard";
 import { StatusBadge } from "@/components/StatusBadge";
 import { ComplianceDonut } from "@/components/ComplianceDonut";
 import { Link } from "react-router-dom";
 import {
   BarChart3, ShieldCheck, AlertTriangle, ShieldAlert,
-  MapPin, IndianRupee, Plane, ArrowRight, Eye
+  MapPin, IndianRupee, Plane, ArrowRight, Eye, Database
 } from "lucide-react";
 
 const Dashboard = () => {
-  const violationPlots = plots.filter(p => p.status === "violation");
-  const warningPlots = plots.filter(p => p.status === "warning");
-  const highRiskPlots = [...violationPlots, ...warningPlots];
-  const complianceRate = Math.round((dashboardMetrics.compliant / dashboardMetrics.totalPlots) * 100);
+  const { data: plots = [], isLoading } = usePlots();
+  const metrics = useDashboardMetrics(plots);
+
+  const highRiskPlots = plots.filter(p => p.status === "violation" || p.status === "warning");
+  const complianceRate = metrics.totalPlots > 0
+    ? Math.round((metrics.compliant / metrics.totalPlots) * 100)
+    : 0;
+
+  if (isLoading) {
+    return (
+      <div className="p-6 lg:p-8 space-y-6 max-w-[1440px] mx-auto">
+        <div className="space-y-1">
+          <h1 className="text-xl font-bold tracking-tight text-foreground">Monitoring Overview</h1>
+          <p className="text-sm text-muted-foreground">Loading monitoring data...</p>
+        </div>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {[1, 2, 3, 4].map(i => (
+            <div key={i} className="rounded-lg border bg-card p-5 shadow-card animate-pulse">
+              <div className="h-4 w-24 bg-secondary rounded mb-3" />
+              <div className="h-8 w-16 bg-secondary rounded" />
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="p-6 lg:p-8 space-y-6 max-w-[1440px] mx-auto">
       {/* Header */}
-      <div className="space-y-1">
-        <h1 className="text-xl font-bold tracking-tight text-foreground">
-          Monitoring Overview
-        </h1>
-        <p className="text-sm text-muted-foreground">
-          Automated compliance status across {dashboardMetrics.totalPlots} monitored industrial plots
-        </p>
+      <div className="flex items-start justify-between">
+        <div className="space-y-1">
+          <h1 className="text-xl font-bold tracking-tight text-foreground">
+            Monitoring Overview
+          </h1>
+          <p className="text-sm text-muted-foreground">
+            Automated compliance status across {metrics.totalPlots} monitored industrial plots · {metrics.regionsCount} regions
+          </p>
+        </div>
+        <div className="hidden sm:flex items-center gap-1.5 rounded-lg bg-secondary/60 px-3 py-1.5">
+          <Database className="h-3 w-3 text-muted-foreground" />
+          <span className="text-2xs text-muted-foreground font-medium">
+            Source: Google Maps Satellite + Sentinel-2
+          </span>
+        </div>
       </div>
 
       {/* Alert banner */}
-      {dashboardMetrics.violation > 0 && (
+      {metrics.violation > 0 && (
         <div className="flex items-center gap-3 rounded-lg border border-status-violation/15 bg-status-violation-bg px-5 py-3 animate-fade-in">
           <ShieldAlert className="h-4 w-4 text-status-violation flex-shrink-0" />
           <p className="text-sm text-status-violation font-semibold">
-            {dashboardMetrics.violation} active violation{dashboardMetrics.violation > 1 ? "s" : ""} requiring immediate review
+            {metrics.violation} active violation{metrics.violation > 1 ? "s" : ""} requiring immediate review
           </p>
           <Link
             to="/violations"
@@ -43,76 +74,50 @@ const Dashboard = () => {
         </div>
       )}
 
-      {/* Primary Stats — 4-column grid */}
+      {/* Primary Stats */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <StatsCard
-          title="Plots Monitored"
-          value={dashboardMetrics.totalPlots}
-          subtitle={`${dashboardMetrics.totalAreaMonitored.toLocaleString()} m² total area`}
-          icon={BarChart3}
-        />
-        <StatsCard
-          title="Compliant"
-          value={dashboardMetrics.compliant}
-          subtitle={`${complianceRate}% compliance rate`}
-          icon={ShieldCheck}
-          variant="compliant"
-        />
-        <StatsCard
-          title="Warnings"
-          value={dashboardMetrics.warning}
-          subtitle="Underutilization detected"
-          icon={AlertTriangle}
-          variant="warning"
-        />
-        <StatsCard
-          title="Violations"
-          value={dashboardMetrics.violation}
-          subtitle="Immediate action required"
-          icon={ShieldAlert}
-          variant="violation"
-        />
+        <StatsCard title="Plots Monitored" value={metrics.totalPlots} subtitle={`${metrics.totalAreaMonitored.toLocaleString()} m² total area`} icon={BarChart3} />
+        <StatsCard title="Compliant" value={metrics.compliant} subtitle={`${complianceRate}% compliance rate`} icon={ShieldCheck} variant="compliant" />
+        <StatsCard title="Warnings" value={metrics.warning} subtitle="Underutilization detected" icon={AlertTriangle} variant="warning" />
+        <StatsCard title="Violations" value={metrics.violation} subtitle="Immediate action required" icon={ShieldAlert} variant="violation" />
       </div>
 
-      {/* Row 2: Compliance Donut + Cost savings + Quick stats — all equal height */}
+      {/* Row 2 */}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-4">
-        {/* Donut chart — spans 1 col */}
         <div className="rounded-lg border bg-card p-5 shadow-card flex flex-col justify-center">
           <h2 className="text-2xs font-semibold uppercase tracking-[0.12em] text-muted-foreground mb-4">
             Compliance Distribution
           </h2>
-          <ComplianceDonut
-            compliant={dashboardMetrics.compliant}
-            warning={dashboardMetrics.warning}
-            violation={dashboardMetrics.violation}
-          />
+          <ComplianceDonut compliant={metrics.compliant} warning={metrics.warning} violation={metrics.violation} />
         </div>
 
-        {/* Cost savings */}
         <StatsCard
           title="Estimated Cost Savings"
-          value={`₹${(dashboardMetrics.estimatedSavings / 100000).toFixed(1)}L`}
+          value={`₹${(metrics.estimatedSavings / 100000).toFixed(1)}L`}
           subtitle="Compared to manual drone surveys"
           icon={IndianRupee}
         />
 
-        {/* Drone surveys */}
         <StatsCard
           title="Drone Surveys Replaced"
-          value={dashboardMetrics.droneSurveysReplaced}
+          value={metrics.droneSurveysReplaced}
           subtitle="This fiscal year (FY 2025–26)"
           icon={Plane}
         />
 
-        {/* Quick stats */}
         <div className="rounded-lg border bg-card p-5 shadow-card flex flex-col justify-center">
           <h2 className="text-2xs font-semibold uppercase tracking-[0.12em] text-muted-foreground mb-3">
             Quick Summary
           </h2>
           <div className="space-y-3">
-            <QuickStat label="Avg. Deviation" value={`${avgDeviation(plots)}%`} />
-            <QuickStat label="Regions Covered" value="3" />
-            <QuickStat label="Last Survey" value="10 Dec 2025" />
+            <QuickStat label="Avg. Deviation" value={`${metrics.avgDeviation}%`} />
+            <QuickStat label="Regions Covered" value={String(metrics.regionsCount)} />
+            <QuickStat
+              label="Last Survey"
+              value={metrics.lastSurveyDate
+                ? new Date(metrics.lastSurveyDate).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" })
+                : "—"}
+            />
           </div>
         </div>
       </div>
@@ -125,7 +130,7 @@ const Dashboard = () => {
               High-Risk Plots
             </h2>
             <p className="text-2xs text-muted-foreground mt-0.5">
-              {highRiskPlots.length} plots requiring immediate review or corrective action
+              {highRiskPlots.length} plots requiring review or corrective action
             </p>
           </div>
           <div className="flex items-center gap-2">
@@ -150,7 +155,7 @@ const Dashboard = () => {
           <table className="w-full">
             <thead>
               <tr className="border-b bg-secondary/30">
-                {["Plot ID", "Allottee", "Region", "Status", "Deviation", "Issue"].map((h) => (
+                {["Plot ID", "Allottee", "Region", "Status", "Deviation", "Issue"].map(h => (
                   <th
                     key={h}
                     className={`px-6 py-3 text-2xs font-semibold uppercase tracking-[0.12em] text-muted-foreground ${
@@ -171,7 +176,7 @@ const Dashboard = () => {
                   }`}
                 >
                   <td className="px-6 py-3.5 text-sm font-mono font-semibold text-card-foreground">
-                    {plot.id}
+                    {plot.plot_code}
                   </td>
                   <td className="px-6 py-3.5 text-sm text-card-foreground font-medium">
                     {plot.allottee}
@@ -179,7 +184,7 @@ const Dashboard = () => {
                   <td className="px-6 py-3.5">
                     <span className="inline-flex items-center gap-1 text-sm text-muted-foreground">
                       <MapPin className="h-3 w-3 flex-shrink-0" />
-                      <span className="truncate">{plot.region.replace(" Industrial Area", "")}</span>
+                      <span className="truncate">{plot.region?.name?.replace(" Industrial Area", "") ?? "—"}</span>
                     </span>
                   </td>
                   <td className="px-6 py-3.5">
@@ -189,11 +194,11 @@ const Dashboard = () => {
                     <span className={`text-sm font-mono font-bold tabular-nums ${
                       plot.status === "violation" ? "text-status-violation" : "text-status-warning"
                     }`}>
-                      {plot.deviationPercent > 0 ? "+" : ""}{plot.deviationPercent}%
+                      {plot.deviation_percent > 0 ? "+" : ""}{plot.deviation_percent}%
                     </span>
                   </td>
                   <td className="px-6 py-3.5 text-sm text-muted-foreground">
-                    {plot.violationType || "—"}
+                    {plot.violation_type || "—"}
                   </td>
                 </tr>
               ))}
@@ -211,10 +216,5 @@ const QuickStat = ({ label, value }: { label: string; value: string }) => (
     <span className="text-sm font-bold tabular-nums text-card-foreground font-mono tracking-tight">{value}</span>
   </div>
 );
-
-function avgDeviation(plotList: typeof plots) {
-  const deviations = plotList.map(p => Math.abs(p.deviationPercent));
-  return (deviations.reduce((a, b) => a + b, 0) / deviations.length).toFixed(1);
-}
 
 export default Dashboard;
