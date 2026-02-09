@@ -53,6 +53,13 @@
     --navy-muted: 222 18% 36%;
     --slate-accent: 220 12% 50%;
 
+    /* Landing page hero */
+    --hero-bg: 222 30% 11%;
+    --hero-foreground: 220 14% 92%;
+    --hero-muted: 220 14% 62%;
+    --hero-border: 222 22% 20%;
+    --hero-surface: 222 28% 15%;
+
     /* Sidebar — deep navy */
     --sidebar-background: 222 32% 11%;
     --sidebar-foreground: 220 14% 75%;
