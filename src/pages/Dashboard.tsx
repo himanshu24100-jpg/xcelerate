@@ -2,7 +2,7 @@ import { usePlots } from "@/hooks/usePlots";
 import { useDashboardMetrics } from "@/hooks/useDashboardMetrics";
 import { StatsCard } from "@/components/StatsCard";
 import { StatusBadge } from "@/components/StatusBadge";
-import { ComplianceDonut } from "@/components/ComplianceDonut";
+
 import { Link } from "react-router-dom";
 import {
   BarChart3, ShieldCheck, AlertTriangle, ShieldAlert,
@@ -83,14 +83,7 @@ const Dashboard = () => {
       </div>
 
       {/* Row 2 */}
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-4">
-        <div className="rounded-lg border bg-card p-5 shadow-card flex flex-col justify-center">
-          <h2 className="text-2xs font-semibold uppercase tracking-[0.12em] text-muted-foreground mb-4">
-            Compliance Distribution
-          </h2>
-          <ComplianceDonut compliant={metrics.compliant} warning={metrics.warning} violation={metrics.violation} />
-        </div>
-
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <StatsCard
           title="Estimated Cost Savings"
           value={`₹${(metrics.estimatedSavings / 100000).toFixed(1)}L`}
