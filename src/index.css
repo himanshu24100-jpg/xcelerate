@@ -2,7 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap');
 
 @layer base {
   :root {
@@ -53,12 +53,26 @@
     --navy-muted: 222 18% 36%;
     --slate-accent: 220 12% 50%;
 
-    /* Landing page hero */
-    --hero-bg: 222 30% 11%;
-    --hero-foreground: 220 14% 92%;
-    --hero-muted: 220 14% 62%;
-    --hero-border: 222 22% 20%;
-    --hero-surface: 222 28% 15%;
+    /* Landing — avant-garde dark */
+    --landing-base: 0 0% 5%;
+    --landing-surface: 0 0% 8%;
+    --landing-surface-2: 0 0% 12%;
+    --landing-border: 0 0% 16%;
+    --landing-text: 0 0% 92%;
+    --landing-text-muted: 0 0% 55%;
+
+    /* High-chroma accents */
+    --cyber-lime: 82 100% 55%;
+    --cyber-lime-dim: 82 60% 40%;
+    --electric-violet: 270 100% 65%;
+    --electric-violet-dim: 270 60% 45%;
+
+    /* Hero overrides for dark landing */
+    --hero-bg: 0 0% 5%;
+    --hero-foreground: 0 0% 92%;
+    --hero-muted: 0 0% 55%;
+    --hero-border: 0 0% 16%;
+    --hero-surface: 0 0% 8%;
 
     /* Sidebar — deep navy */
     --sidebar-background: 222 32% 11%;
@@ -104,6 +118,126 @@
   .tabular-nums {
     font-variant-numeric: tabular-nums;
   }
+}
+
+/* ── AVANT-GARDE LANDING UTILITIES ── */
+
+/* Grain noise overlay */
+.grain-overlay {
+  position: relative;
+}
+.grain-overlay::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.035;
+  pointer-events: none;
+  z-index: 1;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 128px;
+}
+
+/* Glassmorphism card */
+.glass-card {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(24px) saturate(120%);
+  -webkit-backdrop-filter: blur(24px) saturate(120%);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.glass-card-strong {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(40px) saturate(150%);
+  -webkit-backdrop-filter: blur(40px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Holographic CTA glow */
+.holo-glow {
+  position: relative;
+  overflow: visible;
+}
+.holo-glow::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, hsl(82 100% 55% / 0.6), hsl(270 100% 65% / 0.6));
+  filter: blur(16px);
+  opacity: 0.5;
+  transition: opacity 0.3s ease;
+  z-index: -1;
+}
+.holo-glow:hover::before {
+  opacity: 0.85;
+}
+
+/* Iridescent shimmer */
+@keyframes shimmer {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.iridescent-border {
+  border: 1px solid transparent;
+  background-clip: padding-box;
+  position: relative;
+}
+.iridescent-border::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: linear-gradient(
+    135deg,
+    hsl(82 100% 55% / 0.3),
+    hsl(270 100% 65% / 0.3),
+    hsl(82 100% 55% / 0.3)
+  );
+  background-size: 300% 300%;
+  animation: shimmer 4s ease infinite;
+  z-index: -1;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: xor;
+  -webkit-mask-composite: xor;
+  padding: 1px;
+}
+
+/* Float animation */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(1deg); }
+}
+.animate-float-slow {
+  animation: float-slow 8s ease-in-out infinite;
+}
+
+/* Pulse glow */
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px hsl(82 100% 55% / 0.15); }
+  50% { box-shadow: 0 0 40px hsl(82 100% 55% / 0.3), 0 0 80px hsl(270 100% 65% / 0.1); }
+}
+.animate-pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+/* Typography — Serif display */
+.font-display {
+  font-family: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+}
+
+.font-grotesk {
+  font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
 }
 
 /* Leaflet overrides */
