@@ -5,6 +5,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { AuthProvider, useAuth } from "@/contexts/AuthContext";
 import { AppLayout } from "./components/AppLayout";
+import LandingPage from "./pages/LandingPage";
 import Dashboard from "./pages/Dashboard";
 import MapView from "./pages/MapView";
 import ViolationsTable from "./pages/ViolationsTable";
@@ -35,23 +36,25 @@ const App = () => (
       <BrowserRouter>
         <AuthProvider>
           <Routes>
+            <Route path="/" element={<LandingPage />} />
             <Route path="/auth" element={<Auth />} />
             <Route
-              path="/*"
+              path="/dashboard/*"
               element={
                 <ProtectedRoute>
                   <AppLayout>
                     <Routes>
-                      <Route path="/" element={<Dashboard />} />
-                      <Route path="/map" element={<MapView />} />
-                      <Route path="/violations" element={<ViolationsTable />} />
-                      <Route path="/complaints" element={<Complaints />} />
+                      <Route index element={<Dashboard />} />
+                      <Route path="map" element={<MapView />} />
+                      <Route path="violations" element={<ViolationsTable />} />
+                      <Route path="complaints" element={<Complaints />} />
                       <Route path="*" element={<NotFound />} />
                     </Routes>
                   </AppLayout>
                 </ProtectedRoute>
               }
             />
+            <Route path="*" element={<NotFound />} />
           </Routes>
         </AuthProvider>
       </BrowserRouter>

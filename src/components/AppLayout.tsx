@@ -8,10 +8,10 @@ import {
 } from "lucide-react";
 
 const navItems = [
-  { to: "/", label: "Dashboard", icon: LayoutDashboard, desc: "Overview & Metrics" },
-  { to: "/map", label: "Map View", icon: Map, desc: "Spatial Analysis" },
-  { to: "/violations", label: "Register", icon: TableProperties, desc: "Violations & Reports" },
-  { to: "/complaints", label: "Complaints", icon: MessageSquare, desc: "Grievance Tracking" },
+  { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard, desc: "Overview & Metrics" },
+  { to: "/dashboard/map", label: "Map View", icon: Map, desc: "Spatial Analysis" },
+  { to: "/dashboard/violations", label: "Register", icon: TableProperties, desc: "Violations & Reports" },
+  { to: "/dashboard/complaints", label: "Complaints", icon: MessageSquare, desc: "Grievance Tracking" },
 ];
 
 export const AppLayout = ({ children }: { children: ReactNode }) => {
@@ -73,7 +73,9 @@ export const AppLayout = ({ children }: { children: ReactNode }) => {
           )}
           <div className="space-y-1">
             {navItems.map(item => {
-              const active = location.pathname === item.to;
+              const active = item.to === "/dashboard"
+                ? location.pathname === "/dashboard"
+                : location.pathname.startsWith(item.to);
               return (
                 <Link
                   key={item.to}
