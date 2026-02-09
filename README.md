@@ -1,3 +1,11 @@
+# plot-guardian
+
+Frontend for the Plot Guardian project.
+
+Steps to run:
+
+1. Install dependencies: `npm install` or `bun install`.
+2. Start dev server: `npm run dev` or `bun dev`.
 # Welcome to your Lovable project
 
 ## Project info

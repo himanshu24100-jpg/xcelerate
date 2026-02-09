@@ -1,3 +1,13 @@
+node_modules/
+dist/
+.vite/
+coverage/
+build/
+.env
+.DS_Store
+*.log
+package-lock.json
+bun.lockb
 # Logs
 logs
 *.log
