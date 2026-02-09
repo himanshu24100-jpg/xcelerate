@@ -2,7 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
 @layer base {
   :root {
@@ -127,10 +127,10 @@
    LANDING PAGE — Digital Surrealism Utilities
    ══════════════════════════════════════════════════ */
 
-/* Luxury serif display font */
+/* Display font — minimal sans */
 .font-display {
-  font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
-  font-feature-settings: 'liga' 1, 'kern' 1;
+  font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  font-feature-settings: 'ss01' 1;
 }
 
 .font-grotesk {
@@ -316,9 +316,10 @@
 /* Background text — large decorative text behind content */
 .bg-text {
   position: absolute;
-  font-family: 'Cormorant Garamond', serif;
-  font-weight: 700;
-  font-style: italic;
+  font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.04em;
   opacity: 0.025;
   user-select: none;
   pointer-events: none;
