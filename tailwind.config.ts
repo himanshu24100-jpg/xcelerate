@@ -16,7 +16,7 @@ export default {
       fontFamily: {
         sans: ["Inter", "system-ui", "-apple-system", "sans-serif"],
         mono: ["JetBrains Mono", "ui-monospace", "monospace"],
-        display: ["Cormorant Garamond", "Georgia", "Times New Roman", "serif"],
+        display: ["Space Grotesk", "Inter", "system-ui", "sans-serif"],
         grotesk: ["Space Grotesk", "Inter", "system-ui", "sans-serif"],
       },
       fontSize: {

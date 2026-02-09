@@ -224,11 +224,11 @@ const LandingPage = () => {
                 </span>
               </div>
 
-              {/* MASSIVE serif heading — Cormorant Garamond */}
-              <h1 className="font-display text-display-hero text-landing-text font-bold">
+              {/* Minimal sans heading */}
+              <h1 className="font-grotesk text-display-hero text-landing-text font-extrabold tracking-tighter">
                 <span className="block">Automated</span>
                 <span className="block">
-                  <span className="italic aurora-gradient-text">Industrial</span>
+                  <span className="aurora-gradient-text">Industrial</span>
                 </span>
                 <span className="block">Land Compliance</span>
               </h1>
@@ -346,9 +346,9 @@ const LandingPage = () => {
                 01 — The Administrative Challenge
               </span>
             </div>
-            <h2 className="font-display text-display-xl text-landing-text font-bold max-w-[700px]">
+            <h2 className="font-grotesk text-display-xl text-landing-text font-extrabold tracking-tight max-w-[700px]">
               Manual Inspections{" "}
-              <span className="italic" style={{ color: "#60EFFF" }}>Cannot</span>{" "}
+              <span style={{ color: "#60EFFF" }}>Cannot</span>{" "}
               Scale
             </h2>
             <p className="mt-6 text-[15px] leading-[1.9] text-landing-text-muted max-w-[540px]" style={{ fontFamily: "'Inter', sans-serif" }}>
@@ -365,7 +365,7 @@ const LandingPage = () => {
                 <div className="flex h-14 w-14 items-center justify-center rounded-2xl mb-6" style={{ background: "rgba(255,189,68,0.08)" }}>
                   <Clock className="h-6 w-6" style={{ color: "#FFBD44" }} />
                 </div>
-                <h3 className="text-xl font-bold font-display italic text-landing-text">Delayed Detection</h3>
+                <h3 className="text-xl font-bold font-grotesk text-landing-text">Delayed Detection</h3>
                 <p className="mt-4 text-sm leading-[1.8] text-landing-text-muted" style={{ fontFamily: "'Inter', sans-serif" }}>
                   Violations remain invisible for months between scheduled inspections.
                   By the time they're discovered, encroachments are deeply established
@@ -429,9 +429,9 @@ const LandingPage = () => {
                 02 — System Architecture
               </span>
             </div>
-            <h2 className="font-display text-display-xl text-landing-text font-bold max-w-[600px]">
+            <h2 className="font-grotesk text-display-xl text-landing-text font-extrabold tracking-tight max-w-[600px]">
               How the Platform{" "}
-              <span className="italic aurora-gradient-text">Works</span>
+              <span className="aurora-gradient-text">Works</span>
             </h2>
           </div>
 
@@ -487,7 +487,7 @@ const LandingPage = () => {
             <div className="absolute bottom-0 left-0 right-0 p-8 lg:p-14">
               <div className="flex items-end justify-between gap-8">
                 <div>
-                  <p className="font-display text-3xl lg:text-5xl italic text-landing-text font-semibold leading-[0.95]">
+              <p className="font-grotesk text-3xl lg:text-5xl text-landing-text font-extrabold tracking-tight leading-[0.95]">
                     Siltara Industrial Area
                   </p>
                   <p className="mt-3 text-[10px] text-landing-text-dim font-mono uppercase tracking-[0.2em]">
@@ -521,9 +521,9 @@ const LandingPage = () => {
                   03 — Officer Capabilities
                 </span>
               </div>
-              <h2 className="font-display text-display-lg text-landing-text font-bold">
+              <h2 className="font-grotesk text-display-lg text-landing-text font-extrabold tracking-tight">
                 What Officers<br />
-                <span className="italic" style={{ color: "#60EFFF" }}>Can Do</span>
+                <span style={{ color: "#60EFFF" }}>Can Do</span>
               </h2>
               <p className="mt-6 text-sm leading-[1.8] text-landing-text-muted max-w-[360px]" style={{ fontFamily: "'Inter', sans-serif" }}>
                 Role-based workflows for administrators, monitoring officers, and field inspectors.
@@ -574,9 +574,9 @@ const LandingPage = () => {
               </span>
               <div className="h-px w-10" style={{ background: "linear-gradient(90deg, rgba(255,255,255,0.1), transparent)" }} />
             </div>
-            <h2 className="font-display text-display-lg text-landing-text font-bold">
+            <h2 className="font-grotesk text-display-lg text-landing-text font-extrabold tracking-tight">
               Built for{" "}
-              <span className="italic aurora-gradient-text">Government</span>{" "}
+              <span className="aurora-gradient-text">Government</span>{" "}
               Scale
             </h2>
           </div>
@@ -619,8 +619,8 @@ const LandingPage = () => {
             <div className="absolute top-0 left-0 right-0 h-px" style={{ background: "linear-gradient(90deg, transparent 15%, #00FF87, #60EFFF, transparent 85%)" }} />
             <div className="absolute bottom-0 left-0 right-0 h-px" style={{ background: "linear-gradient(90deg, transparent 25%, rgba(0,255,135,0.15), transparent 75%)" }} />
 
-            <h2 className="font-display text-display-lg text-landing-text font-bold">
-              Ready to <span className="italic aurora-gradient-text">Access</span> the System?
+            <h2 className="font-grotesk text-display-lg text-landing-text font-extrabold tracking-tight">
+              Ready to <span className="aurora-gradient-text">Access</span> the System?
             </h2>
             <p className="mt-5 text-sm text-landing-text-muted max-w-lg mx-auto leading-relaxed" style={{ fontFamily: "'Inter', sans-serif" }}>
               Authorized government officers can log in to access the compliance dashboard,
