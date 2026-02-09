@@ -16,9 +16,14 @@ export default {
       fontFamily: {
         sans: ["Inter", "system-ui", "-apple-system", "sans-serif"],
         mono: ["JetBrains Mono", "ui-monospace", "monospace"],
+        display: ["Instrument Serif", "Georgia", "Times New Roman", "serif"],
+        grotesk: ["Space Grotesk", "Inter", "system-ui", "sans-serif"],
       },
       fontSize: {
         "2xs": ["0.625rem", { lineHeight: "0.875rem" }],
+        "display-xl": ["clamp(3.5rem, 8vw, 7rem)", { lineHeight: "0.95", letterSpacing: "-0.04em" }],
+        "display-lg": ["clamp(2.5rem, 5vw, 4.5rem)", { lineHeight: "1.0", letterSpacing: "-0.035em" }],
+        "display-md": ["clamp(1.8rem, 3.5vw, 3rem)", { lineHeight: "1.1", letterSpacing: "-0.025em" }],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -87,6 +92,22 @@ export default {
           border: "hsl(var(--hero-border))",
           surface: "hsl(var(--hero-surface))",
         },
+        landing: {
+          base: "hsl(var(--landing-base))",
+          surface: "hsl(var(--landing-surface))",
+          "surface-2": "hsl(var(--landing-surface-2))",
+          border: "hsl(var(--landing-border))",
+          text: "hsl(var(--landing-text))",
+          "text-muted": "hsl(var(--landing-text-muted))",
+        },
+        lime: {
+          DEFAULT: "hsl(var(--cyber-lime))",
+          dim: "hsl(var(--cyber-lime-dim))",
+        },
+        violet: {
+          DEFAULT: "hsl(var(--electric-violet))",
+          dim: "hsl(var(--electric-violet-dim))",
+        },
         chart: {
           compliant: "hsl(var(--chart-compliant))",
           warning: "hsl(var(--chart-warning))",
@@ -104,6 +125,10 @@ export default {
         "card-hover": "0 4px 12px -2px rgba(0, 0, 0, 0.06), 0 2px 4px -2px rgba(0, 0, 0, 0.03)",
         "panel": "0 8px 30px -10px rgba(0, 0, 0, 0.10)",
         "elevated": "0 12px 40px -12px rgba(0, 0, 0, 0.12)",
+        "brutal": "6px 6px 0px hsl(82 100% 55% / 0.15)",
+        "brutal-violet": "6px 6px 0px hsl(270 100% 65% / 0.15)",
+        "glow-lime": "0 0 30px hsl(82 100% 55% / 0.2), 0 0 60px hsl(82 100% 55% / 0.05)",
+        "glow-violet": "0 0 30px hsl(270 100% 65% / 0.2), 0 0 60px hsl(270 100% 65% / 0.05)",
       },
       keyframes: {
         "accordion-down": {
@@ -122,12 +147,28 @@ export default {
           from: { opacity: "0", transform: "translateX(16px)" },
           to: { opacity: "1", transform: "translateX(0)" },
         },
+        "slide-up": {
+          from: { opacity: "0", transform: "translateY(40px)" },
+          to: { opacity: "1", transform: "translateY(0)" },
+        },
+        "scale-up": {
+          from: { opacity: "0", transform: "scale(0.92)" },
+          to: { opacity: "1", transform: "scale(1)" },
+        },
+        "gradient-flow": {
+          "0%": { backgroundPosition: "0% 50%" },
+          "50%": { backgroundPosition: "100% 50%" },
+          "100%": { backgroundPosition: "0% 50%" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
         "fade-in": "fade-in 0.3s ease-out forwards",
         "slide-in-right": "slide-in-right 0.25s ease-out forwards",
+        "slide-up": "slide-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards",
+        "scale-up": "scale-up 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards",
+        "gradient-flow": "gradient-flow 4s ease infinite",
       },
     },
   },
