@@ -80,6 +80,13 @@ export default {
           light: "hsl(var(--navy-light))",
           muted: "hsl(var(--navy-muted))",
         },
+        hero: {
+          DEFAULT: "hsl(var(--hero-bg))",
+          foreground: "hsl(var(--hero-foreground))",
+          muted: "hsl(var(--hero-muted))",
+          border: "hsl(var(--hero-border))",
+          surface: "hsl(var(--hero-surface))",
+        },
         chart: {
           compliant: "hsl(var(--chart-compliant))",
           warning: "hsl(var(--chart-warning))",
