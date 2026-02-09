@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useAuth } from "@/contexts/AuthContext";
-import { Navigate } from "react-router-dom";
-import { Shield, Eye, EyeOff, LogIn, UserPlus } from "lucide-react";
+import { Navigate, Link } from "react-router-dom";
+import { Shield, Eye, EyeOff, LogIn, UserPlus, ArrowLeft } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const Auth = () => {
@@ -89,7 +89,11 @@ const Auth = () => {
           </div>
         </div>
 
-        <div className="space-y-2">
+        <div className="space-y-3">
+          <Link to="/" className="inline-flex items-center gap-1.5 text-xs text-sidebar-foreground/40 hover:text-sidebar-foreground/70 transition-colors">
+            <ArrowLeft className="h-3.5 w-3.5" />
+            Back to Home
+          </Link>
           <p className="text-2xs text-sidebar-foreground/25">
             © 2025 CSIDC · Chhattisgarh State Industrial Development Corporation
           </p>
@@ -103,6 +107,12 @@ const Auth = () => {
       <div className="flex flex-1 flex-col items-center justify-center px-6">
         <div className="w-full max-w-[400px] space-y-8">
           {/* Mobile logo */}
+          <div className="lg:hidden flex items-center gap-3 mb-4">
+            <Link to="/" className="flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors">
+              <ArrowLeft className="h-3.5 w-3.5" />
+              Back to Home
+            </Link>
+          </div>
           <div className="lg:hidden flex items-center gap-3 mb-4">
             <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary">
               <Shield className="h-5 w-5 text-primary-foreground" />
