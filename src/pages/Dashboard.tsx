@@ -15,7 +15,7 @@ const Dashboard = () => {
   const complianceRate = Math.round((dashboardMetrics.compliant / dashboardMetrics.totalPlots) * 100);
 
   return (
-    <div className="p-6 lg:p-8 space-y-8 max-w-[1440px] mx-auto">
+    <div className="p-6 lg:p-8 space-y-6 max-w-[1440px] mx-auto">
       {/* Header */}
       <div className="space-y-1">
         <h1 className="text-xl font-bold tracking-tight text-foreground">
@@ -74,11 +74,11 @@ const Dashboard = () => {
         />
       </div>
 
-      {/* Compliance breakdown + Cost savings */}
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-        {/* Donut chart */}
-        <div className="lg:col-span-1 rounded-lg border bg-card p-6 shadow-card">
-          <h2 className="text-2xs font-semibold uppercase tracking-[0.12em] text-muted-foreground mb-5">
+      {/* Row 2: Compliance Donut + Cost savings + Quick stats — all equal height */}
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-4">
+        {/* Donut chart — spans 1 col */}
+        <div className="rounded-lg border bg-card p-5 shadow-card flex flex-col justify-center">
+          <h2 className="text-2xs font-semibold uppercase tracking-[0.12em] text-muted-foreground mb-4">
             Compliance Distribution
           </h2>
           <ComplianceDonut
@@ -88,27 +88,31 @@ const Dashboard = () => {
           />
         </div>
 
-        {/* Secondary stats */}
-        <div className="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <StatsCard
-            title="Estimated Cost Savings"
-            value={`₹${(dashboardMetrics.estimatedSavings / 100000).toFixed(1)}L`}
-            subtitle="Compared to manual drone surveys"
-            icon={IndianRupee}
-          />
-          <StatsCard
-            title="Drone Surveys Replaced"
-            value={dashboardMetrics.droneSurveysReplaced}
-            subtitle="This fiscal year (FY 2025–26)"
-            icon={Plane}
-          />
-          {/* Quick stat cards */}
-          <div className="sm:col-span-2 rounded-lg border bg-card p-5 shadow-card">
-            <div className="grid grid-cols-3 divide-x">
-              <QuickStat label="Avg. Deviation" value={`${avgDeviation(plots)}%`} />
-              <QuickStat label="Regions" value="3" />
-              <QuickStat label="Last Survey" value="10 Dec 25" />
-            </div>
+        {/* Cost savings */}
+        <StatsCard
+          title="Estimated Cost Savings"
+          value={`₹${(dashboardMetrics.estimatedSavings / 100000).toFixed(1)}L`}
+          subtitle="Compared to manual drone surveys"
+          icon={IndianRupee}
+        />
+
+        {/* Drone surveys */}
+        <StatsCard
+          title="Drone Surveys Replaced"
+          value={dashboardMetrics.droneSurveysReplaced}
+          subtitle="This fiscal year (FY 2025–26)"
+          icon={Plane}
+        />
+
+        {/* Quick stats */}
+        <div className="rounded-lg border bg-card p-5 shadow-card flex flex-col justify-center">
+          <h2 className="text-2xs font-semibold uppercase tracking-[0.12em] text-muted-foreground mb-3">
+            Quick Summary
+          </h2>
+          <div className="space-y-3">
+            <QuickStat label="Avg. Deviation" value={`${avgDeviation(plots)}%`} />
+            <QuickStat label="Regions Covered" value="3" />
+            <QuickStat label="Last Survey" value="10 Dec 2025" />
           </div>
         </div>
       </div>
@@ -146,7 +150,7 @@ const Dashboard = () => {
           <table className="w-full">
             <thead>
               <tr className="border-b bg-secondary/30">
-                {["Plot ID", "Allottee", "Region", "Status", "Deviation", "Issue"].map((h, i) => (
+                {["Plot ID", "Allottee", "Region", "Status", "Deviation", "Issue"].map((h) => (
                   <th
                     key={h}
                     className={`px-6 py-3 text-2xs font-semibold uppercase tracking-[0.12em] text-muted-foreground ${
@@ -202,9 +206,9 @@ const Dashboard = () => {
 };
 
 const QuickStat = ({ label, value }: { label: string; value: string }) => (
-  <div className="text-center px-4">
-    <p className="text-lg font-bold tabular-nums text-card-foreground tracking-tight">{value}</p>
-    <p className="text-2xs text-muted-foreground font-medium mt-0.5">{label}</p>
+  <div className="flex items-center justify-between">
+    <span className="text-xs text-muted-foreground">{label}</span>
+    <span className="text-sm font-bold tabular-nums text-card-foreground font-mono tracking-tight">{value}</span>
   </div>
 );
 
