@@ -8,7 +8,7 @@ import {
 } from "lucide-react";
 
 const navItems = [
-  { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard, desc: "Overview & Metrics" },
+  { to: "/", label: "Dashboard", icon: LayoutDashboard, desc: "Overview & Metrics" },
   { to: "/map", label: "Map View", icon: Map, desc: "Spatial Analysis" },
   { to: "/violations", label: "Register", icon: TableProperties, desc: "Violations & Reports" },
   { to: "/complaints", label: "Complaints", icon: MessageSquare, desc: "Grievance Tracking" },
